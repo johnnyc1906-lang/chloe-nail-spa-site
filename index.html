@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chloe Nail & Spa – Ridgefield, CT</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #c9a0a0;
+    --deep-rose: #9e6b6b;
+    --blush: #f5e9e9;
+    --gold: #c8a86b;
+    --dark: #2a1f1f;
+    --text: #3d2e2e;
+    --light: #fdf7f7;
+    --white: #ffffff;
+    --shadow: rgba(0,0,0,0.7);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    color: var(--text);
+    background: var(--light);
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER / NAV ===== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(42,31,31,0.96);
+    backdrop-filter: blur(8px);
+    padding: 0 2rem;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+  .logo-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .logo-sub {
+    font-size: 0.65rem;
+    color: var(--rose);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    transition: color 0.3s, background 0.3s;
+    font-weight: 400;
+  }
+  nav a:hover {
+    color: var(--gold);
+    background: rgba(200,168,107,0.1);
+  }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--dark) !important;
+    font-weight: 700 !important;
+    padding: 0.5rem 1.1rem !important;
+    border-radius: 25px !important;
+    margin-left: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(200,168,107,0.5);
+    background: #d4b07a !important;
+    color: var(--dark) !important;
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 8px;
+  }
+  .hamburger span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: rgba(42,31,31,0.98);
+    flex-direction: column;
+    padding: 1.5rem 2rem 2rem;
+    gap: 0.3rem;
+    z-index: 999;
+    border-top: 1px solid rgba(200,168,107,0.2);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu .nav-cta {
+    margin-top: 1rem;
+    text-align: center;
+    border-radius: 25px !important;
+    background: var(--gold) !important;
+    color: var(--dark) !important;
+    font-weight: 700 !important;
+    border: none !important;
+  }
+
+  @media (max-width: 768px) {
+    .desktop-nav { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://base44.app/api/apps/6a1798b3a88e036d195b8c12/files/mp/public/6a1798b3a88e036d195b8c12/b31b5c6b9_biz-photo-1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.52);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    max-width: 800px;
+  }
+
+  .hero-eyebrow {
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    font-weight: 700;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 3px 16px rgba(0,0,0,0.8);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-weight: 300;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    border-radius: 50px;
+    transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
+    min-height: 44px;
+    box-shadow: 0 4px 20px rgba(200,168,107,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(200,168,107,0.6);
+    background: #d4b07a;
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.7);
+    transition: all 0.3s;
+    min-height: 44px;
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: var(--white);
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 5rem 2rem; }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-title.light {
+    color: var(--white);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    border-radius: 2px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .divider.left { margin-left: 0; }
+
+  /* ===== ABOUT ===== */
+  #about {
+    background: var(--white);
+  }
+
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-text .section-label { text-align: left; }
+  .about-text .section-title { text-align: left; }
+
+  .about-description {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: #5a4444;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .rating-block {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--blush);
+    padding: 1.2rem 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--gold);
+    margin-top: 2rem;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+  }
+
+  .rating-text {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+  .rating-text strong {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .about-image-wrap {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+    aspect-ratio: 4/5;
+  }
+
+  .about-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    background: rgba(42,31,31,0.88);
+    color: var(--gold);
+    padding: 0.75rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+  }
+
+  @media (max-width: 768px) {
+    .about-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .about-image-wrap {
+      aspect-ratio: 16/9;
+    }
+  }
+
+  /* ===== SERVICES ===== */
+  #services {
+    background: var(--blush);
+  }
+
+  .services-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3.5rem;
+  }
+
+  .services-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.8rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem 1.8rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    border-top: 3px solid var(--gold);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.13);
+  }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--blush);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-icon svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: var(--deep-rose);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    color: #7a5c5c;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  .service-price {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--deep-rose);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== GALLERY ===== */
+  #gallery {
+    background: var(--dark);
+    padding: 5rem 2rem;
+  }
+
+  .gallery-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+  }
+
+  .gallery-header .section-label {
+    color: var(--gold);
+  }
+
+  .gallery-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 1.2rem;
+  }
+
+  .gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+
+  .gallery-item.featured {
+    grid-row: span 2;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+    min-height: 250px;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.04);
+  }
+
+  .gallery-item.featured img {
+    min-height: 520px;
+  }
+
+  .gallery-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.65) 0%, transparent 100%);
+    color: var(--white);
+    padding: 1.5rem 1rem 1rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-caption {
+    opacity: 1;
+  }
+
+  @media (max-width: 600px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .gallery-item.featured {
+      grid-row: span 1;
+    }
+    .gallery-item.featured img {
+      min-height: 250px;
+    }
+  }
+
+  /* ===== HOURS ===== */
+  #hours {
+    background: var(--white);
+  }
+
+  .hours-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  }
+
+  .hours-table tr:nth-child(even) {
+    background: var(--blush);
+  }
+  .hours-table tr:nth-child(odd) {
+    background: var(--white);
+  }
+
+  .hours-table tr.today {
+    background: linear-gradient(90deg, #f9f0e0, #fdf7e8) !important;
+    font-weight: 700;
+  }
+
+  .hours-table td {
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+    color: var(--text);
+    border: none;
+  }
+
+  .hours-table td:first-child {
+    font-weight: 700;
+    color: var(--dark);
+    text-align: left;
+    width: 45%;
+  }
+
+  .hours-table td:last-child {
+    text-align: right;
+    color: var(--deep-rose);
+    font-weight: 600;
+  }
+
+  .hours-note {
+    margin-top: 1.5rem;
+    font-size: 0.88rem;
+    color: #9a7878;
+    font-style: italic;
+  }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    background: linear-gradient(135deg, var(--dark) 0%, #3d2020 100%);
+    color: var(--white);
+    text-align: center;
+  }
+
+  #contact .section-label {
+    color: var(--gold);
+  }
+  #contact .section-title {
+    color: var(--white);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+
+  .contact-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .contact-subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 3rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 2rem 1.5rem;
+    backdrop-filter: blur(6px);
+    transition: background 0.3s;
+  }
+  .contact-card:hover {
+    background: rgba(255,255,255,0.11);
+  }
+
+  .contact-card-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(200,168,107,0.18);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .contact-card-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contact-card-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  .contact-card-value {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.6;
+  }
+
+  .contact-buttons {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-gold {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.95rem 2rem;
+    border-radius: 50px;
+    transition: all 0.3s;
+    min-height: 44px;
+    box-shadow: 0 4px 18px rgba(200,168,107,0.35);
+  }
+  .btn-gold:hover {
+    background: #d4b07a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(200,168,107,0.5);
+  }
+
+  .btn-outline-light {
+    display: inline-block;
+    background: transparent;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.95rem 2rem;
+    border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.5);
+    transition: all 0.3s;
+    min-height: 44px;
+  }
+  .btn-outline-light:hover {
+    border-color: var(--white);
+    background: rgba(255,255,255,0.1);
+  }
+
+  @media (max-width: 768px) {
+    #contact { padding: 4rem 1.5rem; }
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #1a1010;
+    color: rgba(255,255,255,0.75);
+    padding: 3.5rem 2rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand .logo-main {
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .footer-brand .logo-sub {
+    display: block;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.55);
+    max-width: 280px;
+  }
+
+  .footer-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+  .footer-links a:hover {
+    color: var(--gold);
+  }
+
+  .footer-contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .footer-contact-item {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  .footer-contact-item a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-contact-item a:hover {
+    color: var(--gold);
+  }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 1.8rem auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .footer-bottom a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-bottom a:hover {
+    color: var(--gold);
+  }
+
+  @media (max-width: 768px) {
+    .footer-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-brand {
+      grid-column: span 2;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      text-align: center;
+      gap: 0.3rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+    .footer-brand {
+      grid-column: span 1;
+    }
+  }
+
+  /* ===== UTILITY ===== */
+  @media (max-width: 768px) {
+    section { padding: 3.5rem 1.5rem; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .contact-buttons { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <a href="javascript:void(0)" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'}); return false;" class="logo">
+    <span class="logo-main">Chloe Nail & Spa</span>
+    <span class="logo-sub">Ridgefield, CT</span>
+  </a>
+
+  <nav class="desktop-nav">
+    <a href="javascript:void(0)" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">About</a>
+    <a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Services</a>
+    <a href="javascript:void(0)" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'}); return false;">Gallery</a>
+    <a href="javascript:void(0)" onclick="document.getElementById('hours').scrollIntoView({behavior:'smooth'}); return false;">Hours</a>
+    <a href="javascript:void(0)" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'}); return false;">Contact</a>
+    <a href="tel:+12038945684" class="nav-cta">Call Now</a>
+  </nav>
+
+  <button class="hamburger" type="button" aria-label="Open menu" onclick="(function(e){ e.preventDefault(); e.stopPropagation(); document.getElementById('mobile-menu').classList.toggle('open'); })(event)">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="javascript:void(0)" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); document.getElementById('mobile-menu').classList.remove('open'); return false;">About</a>
+  <a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); document.getElementById('mobile-menu').classList.remove('open'); return false;">Services</a>
+  <a href="javascript:void(0)" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'}); document.getElementById('mobile-menu').classList.remove('open'); return false;">Gallery</a>
+  <a href="javascript:void(0)" onclick="document.getElementById('hours').scrollIntoView({behavior:'smooth'}); document.getElementById('mobile-menu').classList.remove('open'); return false;">Hours</a>
+  <a href="javascript:void(0)" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'}); document.getElementById('mobile-menu').classList.remove('open'); return false;">Contact</a>
+  <a href="tel:+12038945684" class="nav-cta" onclick="document.getElementById('mobile-menu').classList.remove('open');">Call Now</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Welcome to Chloe Nail & Spa</p>
+    <h1 class="hero-title">Luxury Nails &<br>Spa Experience</h1>
+    <p class="hero-subtitle">Premium nail care and relaxing spa services in the heart of Ridgefield, CT.<br>Where beauty meets tranquility.</p>
+    <div class="hero-buttons">
+      <a href="tel:+12038945684" class="btn-primary">Call Now to Book</a>
+      <a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;" class="btn-secondary">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <span class="section-label">About Us</span>
+      <h2 class="section-title">Crafting Beauty, One Nail at a Time</h2>
+      <div class="divider left"></div>
+      <p class="about-description">At Chloe Nail & Spa, we believe that every visit should be a luxurious escape from the everyday. Located conveniently on Danbury Road in Ridgefield, Connecticut, our salon blends professional nail artistry with a warm, welcoming atmosphere.</p>
+      <p class="about-description">Our talented team of nail technicians and spa professionals are dedicated to providing exceptional results using premium products and the latest techniques. From classic manicures to intricate nail art and relaxing spa treatments, we tailor every service to meet your unique needs and preferences.</p>
+      <p class="about-description">We take pride in maintaining the highest standards of cleanliness and hygiene, ensuring every client feels comfortable and pampered throughout their experience.</p>
+      <div class="rating-block">
+        <div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        </div>
+        <div class="rating-text">
+          <strong>4.3 / 5</strong><br>
+          Based on 55 customer reviews
+        </div>
+      </div>
+    </div>
+    <div class="about-image-wrap">
+      <img src="https://base44.app/api/apps/6a1798b3a88e036d195b8c12/files/mp/public/6a1798b3a88e036d195b8c12/f7627d8e0_biz-photo-2.jpg" alt="Chloe Nail & Spa interior" loading="lazy">
+      <div class="about-badge">Est. Ridgefield, CT</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="services-header">
+    <span class="section-label">Our Services</span>
+    <h2 class="section-title">Indulge in Our Premium Treatments</h2>
+    <div class="divider"></div>
+    <p style="color:#7a5c5c; font-size:0.95rem; line-height:1.7; font-weight:300;">From classic nail care to full spa treatments, we offer a comprehensive menu of services designed to refresh, restore, and rejuvenate.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      </div>
+      <div class="service-name">Manicure</div>
+      <p class="service-desc">Classic, gel, shellac, and acrylic manicures. Nail shaping, cuticle care, hand massage, and your choice of polish or gel color.</p>
+      <div class="service-price">Starting from $20</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="service-name">Pedicure</div>
+      <p class="service-desc">Luxurious foot soaks, exfoliation, callus removal, nail trimming, massage, and polish. Leave with soft, beautiful feet.</p>
+      <div class="service-price">Starting from $35</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div class="service-name">Gel & Acrylic Nails</div>
+      <p class="service-desc">Full sets, fills, and overlays. Long-lasting gel and acrylic enhancements that maintain strength and beauty between visits.</p>
+      <div class="service-price">Starting from $45</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <div class="service-name">Nail Art & Design</div>
+      <p class="service-desc">Custom nail art, ombre, French tips, glitter, chrome, and intricate designs. Express your unique style with our creative technicians.</p>
+      <div class="service-price">Starting from $10 add-on</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      </div>
+      <div class="service-name">Spa Treatments</div>
+      <p class="service-desc">Relaxing hand and foot spa packages including hot stone massage, paraffin wax treatments, and aromatherapy wraps.</p>
+      <div class="service-price">Starting from $55</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"/><path d="M8 12h8M12 8v8"/></svg>
+      </div>
+      <div class="service-name">Waxing Services</div>
+      <p class="service-desc">Eyebrow, lip, chin, and full facial waxing. Quick, precise, and gentle waxing performed by our experienced specialists.</p>
+      <div class="service-price">Starting from $12</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="gallery-header">
+    <span class="section-label">Our Work</span>
+    <h2 class="section-title light">Photo Gallery</h2>
+    <div class="divider"></div>
+    <p style="color:rgba(255,255,255,0.65); font-size:0.95rem; line-height:1.7; font-weight:300; text-shadow: 0 1px 4px rgba(0,0,0,0.5);">A glimpse inside Chloe Nail & Spa — where every detail is crafted with care.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item featured">
+      <img src="https://base44.app/api/apps/6a1798b3a88e036d195b8c12/files/mp/public/6a1798b3a88e036d195b8c12/b31b5c6b9_biz-photo-1.jpg" alt="Chloe Nail & Spa – Main photo">
+      <div class="gallery-caption">Our Beautiful Salon</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://base44.app/api/apps/6a1798b3a88e036d195b8c12/files/mp/public/6a1798b3a88e036d195b8c12/f7627d8e0_biz-photo-2.jpg" alt="Chloe Nail & Spa – Services">
+      <div class="gallery-caption">Premium Nail Services</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://base44.app/api/apps/6a1798b3a88e036d195b8c12/files/mp/public/6a1798b3a88e036d195b8c12/24fe24ecb_biz-photo-3.jpg" alt="Chloe Nail & Spa – Spa experience">
+      <div class="gallery-caption">Relaxing Spa Atmosphere</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOURS ===== -->
+<section id="hours">
+  <div class="hours-inner">
+    <span class="section-label" style="display:block; text-align:center;">Business Hours</span>
+    <h2 class="section-title" style="text-align:center;">When to Visit Us</h2>
+    <div class="divider"></div>
+    <p style="color:#7a5c5c; font-size:0.95rem; line-height:1.7; font-weight:300; text-align:center; margin-bottom:0.5rem;">Walk-ins welcome. For the best experience, we recommend calling ahead to ensure availability.</p>
+    <table class="hours-table">
+      <tbody>
+        <tr>
+          <td>Monday</td>
+          <td>9:30 AM – 7:30 PM</td>
+        </tr>
+        <tr>
+          <td>Tuesday</td>
+          <td>9:30 AM – 7:30 PM</td>
+        </tr>
+        <tr>
+          <td>Wednesday</td>
+          <td>9:30 AM – 7:30 PM</td>
+        </tr>
+        <tr>
+          <td>Thursday</td>
+          <td>9:30 AM – 7:30 PM</td>
+        </tr>
+        <tr>
+          <td>Friday</td>
+          <td>9:30 AM – 7:30 PM</td>
+        </tr>
+        <tr>
+          <td>Saturday</td>
+          <td>9:00 AM – 6:00 PM</td>
+        </tr>
+        <tr>
+          <td>Sunday</td>
+          <td>10:00 AM – 5:00 PM</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="hours-note">Hours may vary on holidays. Please call to confirm.</p>
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="tel:+12038945684" class="btn-primary">Call to Confirm: (203) 894-5684</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="contact-inner">
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-title">Visit or Contact Us</h2>
+    <div class="divider"></div>
+    <p class="contact-subtitle">We'd love to welcome you to Chloe Nail & Spa. Stop by our Ridgefield location or give us a call to learn more about our services and availability.</p>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contact-card-label">Address</div>
+        <div class="contact-card-value">91 Danbury Rd<br>Ridgefield, CT 06877</div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+        </div>
+        <div class="contact-card-label">Phone</div>
+        <div class="contact-card-value">
+          <a href="tel:+12038945684" style="color:rgba(255,255,255,0.9); text-decoration:none;">(203) 894-5684</a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="contact-card-label">Rating</div>
+        <div class="contact-card-value">4.3 / 5 Stars<br><span style="font-size:0.82rem; color:rgba(255,255,255,0.55);">55 Google Reviews</span></div>
+      </div>
+    </div>
+
+    <div class="contact-buttons">
+      <a href="tel:+12038945684" class="btn-gold">Call Now</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=CHLOE%20NAIL%20%26%20SPA%2091%20Danbury%20Rd%2C%20Ridgefield%2C%20CT%2006877%2C%20USA" target="_blank" class="btn-outline-light">Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-main" style="font-family:'Playfair Display',serif; font-size:1.3rem; color:#c8a86b; display:block; margin-bottom:0.3rem;">Chloe Nail & Spa</span>
+      <span class="logo-sub" style="font-size:0.65rem; color:#c9a0a0; letter-spacing:0.2em; text-transform:uppercase; display:block; margin-bottom:1.2rem;">Ridgefield, Connecticut</span>
+      <p>Your premier destination for luxury nail care and relaxing spa services in Ridgefield, CT. We are committed to making every visit an exceptional experience.</p>
+    </div>
+
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="javascript:void(0)" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">About Us</a></li>
+        <li><a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Services</a></li>
+        <li><a href="javascript:void(0)" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'}); return false;">Gallery</a></li>
+        <li><a href="javascript:void(0)" onclick="document.getElementById('hours').scrollIntoView({behavior:'smooth'}); return false;">Hours</a></li>
+        <li><a href="javascript:void(0)" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'}); return false;">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-heading">Contact Info</div>
+      <div class="footer-contact-info">
+        <div class="footer-contact-item">91 Danbury Rd<br>Ridgefield, CT 06877</div>
+        <div class="footer-contact-item"><a href="tel:+12038945684">(203) 894-5684</a></div>
+        <div class="footer-contact-item">
+          <a href="https://www.google.com/maps/search/?api=1&query=CHLOE%20NAIL%20%26%20SPA%2091%20Danbury%20Rd%2C%20Ridgefield%2C%20CT%2006877%2C%20USA" target="_blank">Get Directions</a>
+        </div>
+        <div class="footer-contact-item" style="margin-top:0.4rem;">
+          <span style="color:#c8a86b; font-weight:700;">4.3/5</span> &nbsp;|&nbsp; 55 Reviews
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>&copy; 2024 Chloe Nail & Spa. All rights reserved.</span>
+    <span>91 Danbury Rd, Ridgefield, CT 06877 &nbsp;|&nbsp; <a href="tel:+12038945684">(203) 894-5684</a></span>
+  </div>
+</footer>
+
+
+<script>
+(function() {
+  document.addEventListener('click', function(e) {
+    var el = e.target.closest('a');
+    if (!el) return;
+    var href = el.getAttribute('href');
+    if (!href) return;
+    if (href.startsWith('#') && href.length > 1) {
+      e.preventDefault();
+      e.stopPropagation();
+      var target = document.getElementById(href.slice(1));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      // Close any open mobile menu
+      document.querySelectorAll('.mobile-menu, .nav-menu, .nav-links[class*="open"], [class*="mobile-open"]').forEach(function(m) {
+        m.classList.remove('open', 'active', 'show', 'mobile-open');
+      });
+      return;
+    }
+    if (href === '#' || href === '' || href === '/') {
+      e.preventDefault();
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>
